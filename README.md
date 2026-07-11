@@ -3,7 +3,7 @@
 A highly responsive e-commerce landing page clone built with a focus on clean layout design, modular CSS architecture, and cross-device compatibility.
 
 ##  Live Demo
-👉
+👉**[Click Here to View the Live Project] (https://laxita1608.github.io/Myntra-landing-page-clone/)**
 
 ##  Features
 - **Responsive Layout:** Perfectly optimized for Desktops, Tablets, and Mobile screens using advanced Media Queries and CSS Grid.
