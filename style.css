@@ -1,0 +1,334 @@
+/* ==========================================================================
+   1. Core Reset & Global Document Baseline
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #282c3f;
+    background-color: #ffffff;
+    overflow-x: hidden;
+}
+
+/* ==========================================================================
+   2. Layout Structure Boundaries
+   ========================================================================== */
+.nav-container {
+    padding: 0 4vw;
+    max-width: 1440px;
+    margin: 0 auto;
+    height: 80px;
+    width: 100%;
+}
+
+.content-container {
+    padding: 0 4vw;
+    max-width: 1440px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* ==========================================================================
+   3. Navigation Interface System
+   ========================================================================== */
+.navbar {
+    position: sticky;
+    top: 0;
+    background-color: #ffffff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    z-index: 1000;
+}
+
+.logo {
+    height: 42px;
+    object-fit: contain;
+    margin-right: 30px;
+}
+
+.nav-links {
+    list-style: none;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: #282c3f;
+    padding: 0 15px;
+    font-size: 14px;
+    display: inline-block;
+    font-weight: 700;
+    transition: color 0.2s ease;
+}
+
+.nav-links li a:hover {
+    color: #ff3f6c;
+}
+
+/* ==========================================================================
+   4. Search Engine Input Component
+   ========================================================================== */
+.search-box-wrapper {
+    position: relative;
+    margin-right: 25px;
+}
+
+.search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #696e79;
+}
+
+.search-input {
+    width: 340px;
+    padding: 11px 15px 11px 44px;
+    background-color: #f5f5f6;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.search-input:focus {
+    background-color: #ffffff;
+    border-color: #eaeaec;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+}
+
+/* ==========================================================================
+   5. User Management Actions Panel
+   ========================================================================== */
+.actions-wrapper {
+    gap: 24px;
+}
+
+.action-item {
+    cursor: pointer;
+    color: #282c3f;
+    transition: color 0.2s ease;
+}
+
+.action-item:hover {
+    color: #ff3f6c;
+}
+
+.action-label {
+    font-size: 11px;
+    margin-top: 3px;
+    font-weight: 700;
+}
+
+/* ==========================================================================
+   6. Main Content Display Architecture
+   ========================================================================== */
+.main-content {
+    padding: 40px 0 80px 0;
+}
+
+/* --- High-Visibility Hybrid Hero Banner --- */
+.hero-banner {
+    width: 100%;
+    height: 400px;
+    /* Pushed gradient point to 35% and brought overlay down to 0.85 opacity for maximum image presentation */
+    background: linear-gradient(90deg, rgba(255, 243, 246, 0.85) 35%, rgba(255, 255, 255, 0) 100%), 
+                url('banner.jpg');
+    background-size: cover;
+    background-position: center right;
+    background-repeat: no-repeat;
+    border-radius: 8px;
+    padding: 0 6%;
+    margin-bottom: 45px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+}
+
+.banner-text-content {
+    max-width: 550px;
+    z-index: 5;
+}
+
+.banner-tag {
+    color: #ff3f6c;
+    font-size: 14px;
+    letter-spacing: 2.5px;
+    margin-bottom: 10px;
+}
+
+.banner-title {
+    font-size: 50px;
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.6); /* Subtle highlight behind heading text */
+}
+
+.banner-subtitle {
+    font-size: 16px;
+    color: #535766;
+    margin-bottom: 25px;
+    line-height: 1.4;
+}
+
+.banner-btn {
+    background-color: #282c3f;
+    color: #ffffff;
+    border: none;
+    padding: 14px 35px;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    border-radius: 4px;
+    cursor: pointer;
+    align-self: flex-start;
+    transition: all 0.2s ease;
+}
+
+.banner-btn:hover {
+    background-color: #ff3f6c;
+    transform: translateY(-1px);
+}
+
+/* --- Structural Subheading Dividers --- */
+.section-heading-bar {
+    border-left: 5px solid #ff3f6c;
+    padding-left: 14px;
+    margin-bottom: 30px;
+}
+
+.section-heading-bar h2 {
+    font-size: 22px;
+    letter-spacing: 0.5px;
+}
+
+/* ==========================================================================
+   7. Product Category Responsive Card Matrix
+   ========================================================================== */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.product-card {
+    background-color: #ffffff;
+    border: 1px solid #eaeaec;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+    border-color: rgba(255, 63, 108, 0.2);
+}
+
+.image-box {
+    width: 100%;
+    height: 320px;
+    background-color: #f5f5f6;
+    overflow: hidden;
+}
+
+.image-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover .image-box img {
+    transform: scale(1.03);
+}
+
+.card-text {
+    padding: 18px;
+}
+
+.card-text h3 {
+    font-size: 16px;
+    margin-bottom: 4px;
+    color: #282c3f;
+}
+
+.price-deal {
+    font-size: 14px;
+    color: #ff3f6c;
+    font-weight: 700;
+}
+
+/* --- Vector Icons Engine Global Adjustment --- */
+.material-symbols-outlined {
+    font-family: 'Material Symbols Outlined' !important;
+    display: inline-block;
+    vertical-align: middle;
+    user-select: none;
+}
+
+/* ==========================================================================
+   8. Responsive Viewport Constraints (Breakpoints Media Queries)
+   ========================================================================== */
+@media (max-width: 1024px) {
+    .search-input {
+        width: 240px;
+    }
+    .banner-title {
+        font-size: 40px;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        padding: 12px 0;
+    }
+    .nav-container {
+        height: auto;
+        flex-direction: column;
+        gap: 15px;
+    }
+    .nav-links {
+        display: none; /* Collapses traditional link headers on smaller screens */
+    }
+    .search-input {
+        width: 70vw;
+    }
+    .hero-banner {
+        height: 320px;
+        background: linear-gradient(0deg, rgba(255, 243, 246, 0.95) 100%, rgba(255, 255, 255, 0) 100%), 
+                    url('banner.jpg');
+        padding: 0 30px;
+    }
+    .banner-title {
+        font-size: 32px;
+    }
+}
+
+@media (max-width: 480px) {
+    .nav-right {
+        width: 100%;
+        flex-direction: column;
+        gap: 12px;
+    }
+    .search-box-wrapper {
+        margin-right: 0;
+        width: 100%;
+    }
+    .search-input {
+        width: 100%;
+    }
+    .hero-banner {
+        height: 280px;
+    }
+    .banner-title {
+        font-size: 26px;
+    }
+    .banner-subtitle {
+        font-size: 13px;
+    }
+}
